@@ -236,6 +236,7 @@ server.registerTool(
       openWorldHint: true,
     },
     inputSchema: {
+      company_domains: z.array(z.string()).optional().describe("Optional. A list of bare company domains, one per line, for example shopify.com. One row per domain. When this list is filled it is used instead of the single Company Domain field."),
       company_domain: z.string()
         .optional()
         .describe("Bare company domain, for example shopify.com. Supply this or a handle. With a domain the actor runs full discovery; with a handle it skips straight to the fetch."),
@@ -257,11 +258,12 @@ server.registerTool(
       max_charge_usd: MAX_CHARGE_USD,
     },
   },
-  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, xApiBearerToken, max_charge_usd }) => {
+  async ({ company_domain, company_name, handle, includeFollowerCounts, skipCache, xApiBearerToken, max_charge_usd, company_domains }) => {
     return runActor(
       "oLOgadhHUkNAyDA3w",
       "X Twitter Brand Presence Mapper",
       compact({
+        company_domains,
         company_domain,
         company_name,
         handle,

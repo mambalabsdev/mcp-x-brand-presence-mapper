@@ -1,9 +1,9 @@
 {
   "_provenance": {
     "actorId": "oLOgadhHUkNAyDA3w",
-    "buildId": "OnGclbbs5mPSCHtDI",
-    "buildNumber": "0.2.8",
-    "readAt": "2026-10-05T15:45:00.407Z"
+    "buildId": "FuecJ1iWleoXYANsM",
+    "buildNumber": "0.2.16",
+    "readAt": "2026-11-29T10:15:36.609Z"
   },
   "title": "X Twitter Brand Presence Mapper - Domain to Handle Input",
   "description": "Give a company domain and get the official X (Twitter) handle, profile URL and follower count. Two modes: keyless works out of the box and is rate limited by X, and adding your own X API bearer token below removes that limit. Free Apify plan users get 900 results per calendar month, reset monthly. Upgrade to any paid Apify plan for unlimited use: https://apify.com/pricing?fpr=mamba",
@@ -17,6 +17,13 @@
       "editor": "textfield",
       "prefill": "shopify.com"
     },
+    "company_domains": {
+      "title": "Company Domains (batch)",
+      "type": "array",
+      "editor": "stringList",
+      "description": "Optional. A list of bare company domains, one per line, for example shopify.com. One row per domain. When this list is filled it is used instead of the single Company Domain field.",
+      "default": []
+    },
     "company_name": {
       "title": "Company Name",
       "type": "string",
@@ -28,8 +35,7 @@
       "title": "X Handle",
       "type": "string",
       "description": "Optional. The X handle with or without the leading @, for example Shopify. Supplying it skips discovery and goes straight to the fetch.",
-      "editor": "textfield",
-      "prefill": ""
+      "editor": "textfield"
     },
     "includeFollowerCounts": {
       "title": "Include Follower Counts",
@@ -68,18 +74,18 @@
       "editor": "textfield",
       "isSecret": true
     },
-    "source_tag": {
-      "title": "Source Tag",
-      "type": "string",
-      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
-      "editor": "textfield"
-    },
     "max_charge_usd": {
       "title": "Maximum charge for this run (USD)",
       "type": "number",
       "editor": "number",
       "description": "Optional. The run stops before starting an item that could take its charges past this amount, so no row is cut in half. Leave empty to rely only on the maximum cost per run you set in Apify. The run also stops cleanly when that Apify maximum is reached.",
       "minimum": 0
+    },
+    "source_tag": {
+      "title": "Source Tag",
+      "type": "string",
+      "description": "Internal attribution tag set by Mamba Labs on published task examples. Not required, and nothing depends on it. Leave it empty.",
+      "editor": "hidden"
     }
   }
 }
