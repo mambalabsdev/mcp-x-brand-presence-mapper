@@ -23,7 +23,7 @@ An MCP server that resolves a company domain to its X (Twitter) handle, profile 
 
 ## What it does
 
-Give it a company domain and it returns that company's official X handle and profile URL, with the follower, following and post counts, verification status, bio and account creation date where X serves them. One flat row per company.
+Give it a company domain and it returns that company's official X handle and profile URL, with the follower, following and post counts, verification status, bio and account creation date where X serves them, plus `x_account_age_days` and two identity checks (`x_handle_matches_domain`, `x_bio_mentions_company`). One flat row per company.
 
 It runs keyless out of the box. X rate limits the public route aggressively, so on a large batch some rows come back with the handle and URL populated and the counts marked `not_extractable`. Supplying your own X API bearer token removes that limit and returns full metrics at any batch size. The key raises effectiveness rather than unlocking the tool.
 
